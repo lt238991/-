@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: saishisuda-live-proxy
+    runtime: docker
+    dockerfilePath: ./live-proxy/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: HOST
+        value: "0.0.0.0"
+      - key: PORT
+        value: "8787"
+      - key: CACHE_TTL_MS
+        value: "120000"
+      - key: STATE_FILE
+        value: "/app/live-proxy/data/state.json"
